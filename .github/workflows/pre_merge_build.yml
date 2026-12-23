@@ -1,6 +1,4 @@
----
 name: pre_merge_build
-
 run-name: ${{ github.event.pull_request.number && 'Pre Merge Build PR:' || 'Pre Merge Build:' }}${{ github.event.pull_request.number || github.run_number }}
 
 on:
@@ -48,9 +46,10 @@ jobs:
     steps:
       - id: filter
         shell: bash
+        env:
+          BUILD_MATRIX: ${{ needs.load_parameters.outputs.build_matrix }}
         run: |
-          MATRIX='${{ needs.load_parameters.outputs.build_matrix }}'
-
+          MATRIX="$BUILD_MATRIX"
           echo "$MATRIX" | jq . >/dev/null
 
           FILTERED=$(echo "$MATRIX" | jq -c '
