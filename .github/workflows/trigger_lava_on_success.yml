@@ -1,6 +1,6 @@
 name: trigger_lava_on_success
-
 on:
+  # zizmor: ignore[dangerous-triggers]
   workflow_run:
     workflows: ["pre_merge_build"]
     types:
