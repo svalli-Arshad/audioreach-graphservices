@@ -1,4 +1,5 @@
 name: trigger_lava_on_success
+
 on:
   # zizmor: ignore[dangerous-triggers]
   workflow_run:
@@ -19,7 +20,6 @@ jobs:
     outputs:
       test_matrix: ${{ steps.matrix.outputs.test_matrix }}
       build_urls: ${{ steps.read_url.outputs.build_urls }}
-
     steps:
       - name: Download test matrix artifact
         uses: actions/download-artifact@v4
@@ -109,4 +109,3 @@ jobs:
       build_matrix: ${{ needs.prepare_matrix.outputs.test_matrix }}
       build_urls: ${{ needs.prepare_matrix.outputs.build_urls }}
       report_sha: ${{ github.event.workflow_run.head_sha }}
-
